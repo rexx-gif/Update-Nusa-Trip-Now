@@ -1,0 +1,194 @@
+/* === FONT IMPORT & GLOBAL STYLES === */
+:root {
+    --font-sans: 'Inter', sans-serif;
+    --primary-color: #2563EB; /* Biru yang kuat */
+    --primary-hover-color: #1D4ED8;
+    --text-dark: #111827;
+    --text-light: #4B5563;
+    --surface-color: #FFFFFF;
+    --background-color: #F9FAFB;
+    --border-color: #E5E7EB;
+    --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.07), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--background-color);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+/* === LAYOUT CONTAINER === */
+.page-container {
+    padding: 2rem 1rem; /* Padding atas-bawah dan samping */
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.back-link-wrapper {
+    margin-bottom: 1.5rem;
+}
+
+.back-link {
+    color: var(--text-light);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.back-link:hover {
+    color: var(--primary-color);
+}
+
+/* === TOUR DETAIL CARD === */
+.tour-detail-card {
+    background-color: var(--surface-color);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    overflow: hidden; /* Agar gambar di dalam ikut membulat */
+    border: 1px solid var(--border-color);
+}
+
+.tour-detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Dua kolom sama besar */
+    gap: 0; /* Tidak ada jarak antar grid */
+}
+
+/* === IMAGE CONTAINER === */
+.tour-image-container {
+    height: 100%;
+    min-height: 500px; /* Menjaga tinggi minimum */
+}
+
+.tour-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Memastikan gambar tidak gepeng */
+    display: block;
+}
+
+/* === CONTENT CONTAINER === */
+.tour-content-container {
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column; /* Menata konten secara vertikal */
+}
+
+.tour-info {
+    flex-grow: 1; /* Mendorong booking box ke bawah */
+}
+
+.tour-location {
+    color: var(--primary-color);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+}
+
+.tour-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+}
+
+.tour-description {
+    color: var(--text-light);
+    font-size: 1rem;
+}
+
+/* === BOOKING BOX === */
+.booking-box {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.price-label {
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+.price-amount {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.btn-booking {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: var(--primary-color);
+    color: #FFF;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.9rem 1.75rem;
+    border-radius: 12px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    box-shadow: 0 4px 6px rgba(37, 99, 235, 0.2);
+}
+
+.btn-booking:hover {
+    background-color: var(--primary-hover-color);
+    transform: translateY(-2px);
+}
+
+/* === RESPONSIVE DESIGN === */
+@media (max-width: 992px) {
+    .tour-detail-grid {
+        grid-template-columns: 1fr; /* Satu kolom di tablet/mobile */
+    }
+
+    .tour-image-container {
+        height: 350px; /* Tinggi gambar di mobile */
+        min-height: auto;
+    }
+    
+    .tour-content-container {
+        padding: 2rem;
+    }
+
+    .tour-title {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .page-container {
+        padding: 1rem 0;
+    }
+
+    .tour-detail-card {
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+    }
+
+    .booking-box {
+        flex-direction: column; /* Menumpuk harga dan tombol di mobile */
+        align-items: flex-start;
+    }
+
+    .btn-booking {
+        width: 100%;
+        justify-content: center;
+        padding: 1rem;
+    }
+}
