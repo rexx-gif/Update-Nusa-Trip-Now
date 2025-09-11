@@ -1,4 +1,4 @@
- @extends('layouts.admin')
+@extends('layouts.admin')
 
 @section('title', 'Dashboard - NusaTripNow')
 @section('page-title', 'Dashboard Admin')
@@ -135,7 +135,7 @@
         padding: 16px 20px;
         color: var(--pure-white);
     }
-
+    
     .text-center {
         text-align: center;
     }
@@ -361,6 +361,12 @@
         color: rgba(255, 255, 255, 0.1);
     }
 
+    .action-buttons {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+    }
+
     @media (max-width: 1024px) {
         .charts-grid {
             grid-template-columns: 1fr;
@@ -485,7 +491,6 @@
                 <tr>
                     <th>User</th>
                     <th>Paket Wisata</th>
-                    <th>Hotel</th>
                     <th class="text-center">Tanggal Booking</th>
                     <th class="text-center">Bukti Transfer</th>
                     <th class="text-center">Aksi</th>
@@ -496,7 +501,6 @@
                 <tr class="table-row">
                     <td>{{ $booking->user ? $booking->user->name : 'User tidak ditemukan' }}</td>
                     <td>{{ $booking->tour ? $booking->tour->name : 'Tour tidak ditemukan' }}</td>
-                    <td>{{ $booking->with_hotel && $booking->hotel ? $booking->hotel->name : ($booking->with_hotel ? 'N/A' : 'Tidak') }}</td>
                     <td class="text-center">{{ \Carbon\Carbon::parse($booking->booking_date)->format('d M Y') }}</td>
                     <td class="text-center">
                         @if($booking->proof_of_payment && file_exists(storage_path('app/public/' . $booking->proof_of_payment)))
@@ -508,15 +512,18 @@
                         @endif
                     </td>
                     <td class="text-center">
-                        <form action="{{ route('admin.bookings.approve', $booking) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin mengkonfirmasi pembayaran ini?');">
-                            @csrf
-                            <button type="submit" class="btn btn-success btn-sm">Approve</button>
-                        </form>
+                        <div class="action-buttons">
+                            <form action="{{ route('admin.bookings.approve', $booking) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin mengkonfirmasi pembayaran ini?');">
+                                @csrf
+                                <button type="submit" class="btn btn-success btn-sm">Approve</button>
+                            </form>
+                            <button type="button" class="btn btn-danger btn-sm" onclick="openRejectModal({{ $booking->id }}, '{{ $booking->user->name }}')">Reject</button>
+                        </div>
                     </td>
                 </tr>
                 @empty
                 <tr class="table-row">
-                    <td colspan="6" class="text-center">
+                    <td colspan="5" class="text-center">
                         <div class="empty-state">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -546,7 +553,6 @@
                 <tr>
                     <th>User</th>
                     <th>Paket Wisata</th>
-                    <th>Hotel</th>
                     <th>Tanggal</th>
                     <th>Jumlah</th>
                     <th>Total Harga</th>
@@ -558,25 +564,24 @@
                 <tr class="table-row">
                     <td>{{ $booking->user ? $booking->user->name : 'User tidak ditemukan' }}</td>
                     <td>{{ $booking->tour ? $booking->tour->name : 'Tour tidak ditemukan' }}</td>
-                    <td>{{ $booking->with_hotel && $booking->hotel ? $booking->hotel->name : ($booking->with_hotel ? 'N/A' : 'Tidak memilih hotel') }}</td>
                     <td>{{ \Carbon\Carbon::parse($booking->booking_date)->format('d M Y') }}</td>
                     <td>{{ $booking->quantity }} orang</td>
                     <td>Rp {{ number_format($booking->total_price, 0, ',', '.') }}</td>
                     <td>
                         @if($booking->status == 'paid' || $booking->status == 'completed')
-                            <span class="status-badge status-paid">Paid</span>
+                        <span class="status-badge status-paid">Paid</span>
                         @elseif($booking->status == 'pending_confirmation')
-                            <span class="status-badge status-pending">Pending</span>
+                        <span class="status-badge status-pending">Pending</span>
                         @elseif($booking->status == 'waiting_payment')
-                            <span class="status-badge status-waiting">Waiting</span>
+                        <span class="status-badge status-waiting">Waiting</span>
                         @else
-                            <span class="status-badge status-cancelled">Cancelled</span>
+                        <span class="status-badge status-cancelled">Cancelled</span>
                         @endif
                     </td>
                 </tr>
                 @empty
                 <tr class="table-row">
-                    <td colspan="7" class="text-center">
+                    <td colspan="6" class="text-center">
                         <div class="empty-state">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -623,10 +628,10 @@
                     <div class="empty-state">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" />
-                            </svg>
-                            <p>Belum ada percakapan</p>
-                        </div>
-                    </li>
+                        </svg>
+                        <p>Belum ada percakapan</p>
+                    </div>
+                </li>
                 @endforelse
             </ul>
         </div>
@@ -654,6 +659,26 @@
                 </form>
             </div>
         </div>
+    </div>
+</div>
+
+<!-- Rejection Reason Modal -->
+<div id="rejectModal" class="modal" style="display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5);">
+    <div class="modal-content" style="background-color: #fefefe; margin: 15% auto; padding: 20px; border: 1px solid #888; width: 80%; max-width: 500px; border-radius: 8px;">
+        <span class="close" onclick="closeRejectModal()" style="color: #aaa; float: right; font-size: 28px; font-weight: bold; cursor: pointer;">&times;</span>
+        <h3 style="margin-top: 0; color: #333;">Tolak Pembayaran</h3>
+        <p id="rejectModalText" style="margin-bottom: 20px; color: #666;"></p>
+        <form id="rejectForm" action="" method="POST">
+            @csrf
+            <div style="margin-bottom: 20px;">
+                <label for="rejection_reason" style="display: block; margin-bottom: 8px; font-weight: 500; color: #333;">Alasan Penolakan:</label>
+                <textarea id="rejection_reason" name="rejection_reason" rows="4" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-family: inherit; resize: vertical;" placeholder="Masukkan alasan penolakan pembayaran..." required></textarea>
+            </div>
+            <div style="text-align: right;">
+                <button type="button" onclick="closeRejectModal()" style="background: #6c757d; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; margin-right: 10px;">Batal</button>
+                <button type="submit" style="background: #dc3545; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer;">Tolak Pembayaran</button>
+            </div>
+        </form>
     </div>
 </div>
 @endsection
@@ -837,6 +862,34 @@ document.addEventListener('DOMContentLoaded', function() {
             }).catch(err => console.error('Gagal mengirim pesan:', err));
         }
     });
+
+    // Rejection Modal Functions
+    window.openRejectModal = function(bookingId, userName) {
+        const modal = document.getElementById('rejectModal');
+        const modalText = document.getElementById('rejectModalText');
+        const rejectForm = document.getElementById('rejectForm');
+
+        modalText.textContent = `Apakah Anda yakin ingin menolak pembayaran booking dari ${userName}?`;
+        rejectForm.action = `/admin/bookings/reject/${bookingId}`;
+
+        modal.style.display = 'block';
+    };
+
+    window.closeRejectModal = function() {
+        const modal = document.getElementById('rejectModal');
+        const rejectForm = document.getElementById('rejectForm');
+
+        modal.style.display = 'none';
+        rejectForm.reset();
+    };
+
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+        const modal = document.getElementById('rejectModal');
+        if (event.target == modal) {
+            closeRejectModal();
+        }
+    };
 });
 </script>
 @endsection

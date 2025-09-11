@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+i <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
@@ -12,14 +12,18 @@
         <ol class="timeline">
             <li class="timeline-step completed">
                 <div class="step-circle">1</div>
-                <div class="step-label">Detail Pesanan</div>
+                <div class="step-label">Detail</div>
             </li>
             <li class="timeline-step completed">
                 <div class="step-circle">2</div>
-                <div class="step-label">Pembayaran</div>
+                <div class="step-label">Hotel</div>
+            </li>
+            <li class="timeline-step completed">
+                <div class="step-circle">3</div>
+                <div class="step-label">Bayar</div>
             </li>
             <li class="timeline-step active">
-                <div class="step-circle">3</div>
+                <div class="step-circle">4</div>
                 <div class="step-label">Selesai</div>
             </li>
         </ol>

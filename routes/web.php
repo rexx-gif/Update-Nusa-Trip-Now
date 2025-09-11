@@ -14,6 +14,7 @@ use App\Http\Middleware\AdminMiddleware;
 use App\Http\Controllers\TourPageController;
 use App\Http\Controllers\ChatController;
 use Illuminate\Support\Facades\Request;
+use Illuminate\Support\Facades\Auth;
 
 /*
 |--------------------------------------------------------------------------
@@ -38,16 +39,13 @@ Route::get('/tours/{tour}', function(\App\Models\Tour $tour) {
 
 // --- ROUTE UNTUK USER YANG SUDAH LOGIN ---
 Route::middleware(['auth', 'prevent.back'])->group(function () {
-    
-   // routes/web.php
 
-Route::get('/dashboard', function () {
-    // This line causes the error
-    if (\Illuminate\Support\Facades\Request::user() && \Illuminate\Support\Facades\Request::user()->role === 'admin') {
-        return redirect()->route('admin.dashboard');
-    }
-    return redirect()->route('user.profile.history');
-})->name('dashboard');
+   Route::get('/dashboard', function () {
+        if (Auth::user() && Auth::user()->role === 'admin') {
+            return redirect()->route('admin.dashboard');
+        }
+        return redirect()->route('user.profile.history');
+    })->name('dashboard');
 
     // Route Profil & Booking User
     Route::get('/my-bookings', [UserProfileController::class, 'index'])->name('user.profile.history');
@@ -56,8 +54,10 @@ Route::get('/dashboard', function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
     Route::get('/booking/{tour}', [BookingController::class, 'create'])->name('booking.create');
     Route::post('/booking/{tour}', [BookingController::class, 'store'])->name('booking.store');
+
     Route::get('/booking-success', function() { return view('booking.success'); })->name('booking.success');
     Route::get('/booking-failed', function() { return view('booking.failed'); })->name('booking.failed');
+    Route::get('/booking/{booking}/print', [BookingController::class, 'print'])->name('booking.print');
 
     // --- ROUTE UNTUK PROSES PEMBAYARAN ---
     Route::get('/payment/{booking}', [PaymentController::class, 'show'])->name('payment.show');
@@ -75,10 +75,15 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', AdminMiddleware::cla
 
     Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
     Route::resource('tours', TourController::class);
+
+    Route::get('/tours/{tour}/edit-categories-inclusions-hotels', [TourController::class, 'editCategoriesInclusionsHotels'])->name('tours.edit-categories-inclusions-hotels');
+    Route::patch('/tours/{tour}/update-categories-inclusions-hotels', [TourController::class, 'updateCategoriesInclusionsHotels'])->name('tours.update-categories-inclusions-hotels');
     Route::resource('users', UserController::class);
     Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
     Route::get('/reports/export', [ReportController::class, 'export'])->name('reports.export');
     Route::post('/bookings/{booking}/approve', [AdminDashboardController::class, 'approvePayment'])->name('bookings.approve');
+    Route::post('/bookings/reject/{booking}', [AdminDashboardController::class, 'rejectPayment'])->name('bookings.reject');
+
 
     // === ROUTE CHAT UNTUK ADMIN ===
     // Admin mengirim balasan
@@ -87,4 +92,3 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', AdminMiddleware::cla
 
 // --- ROUTE UNTUK PAYMENT GATEWAY CALLBACK ---
 Route::post('/payments/callback', [PaymentCallbackController::class, 'handle'])->name('payment.callback');
-

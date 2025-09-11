@@ -3,6 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Tour;
+use App\Models\Province;
+use App\Models\Category;
+use App\Models\Inclusion;
+use App\Models\Hotel;
 use Illuminate\Http\Request;
 
 class TourPageController extends Controller
@@ -12,50 +16,60 @@ class TourPageController extends Controller
      */
     public function index(Request $request)
     {
-        $query = Tour::with(['province', 'categories', 'inclusions', 'hotels']);
+        // Memulai query pada model Tour dengan eager loading untuk relasi yang diperlukan
+        $query = Tour::with(['province', 'categories', 'inclusions']);
 
-        // Filter by province
-        if ($request->filled('province')) {
-            $query->where('province_id', $request->province);
-        }
-
-        // Filter by category
-        if ($request->filled('category')) {
-            $query->whereHas('categories', function($q) use ($request) {
-                $q->where('categories.id', $request->category);
+        // Filter berdasarkan pencarian nama atau lokasi
+        if ($request->filled('search')) {
+            $search = $request->input('search');
+            $query->where(function($q) use ($search) {
+                $q->where('name', 'like', '%' . $search . '%')
+                  ->orWhere('location', 'like', '%' . $search . '%');
             });
         }
 
-        // Filter by inclusion
-        if ($request->filled('inclusion')) {
-            $query->whereHas('inclusions', function($q) use ($request) {
-                $q->where('inclusions.id', $request->inclusion);
-            });
-        }
-
-        // Filter by price range
+        // Filter berdasarkan rentang harga
         if ($request->filled('min_price')) {
-            $query->where('price', '>=', $request->min_price);
+            $query->where('price', '>=', $request->input('min_price'));
         }
         if ($request->filled('max_price')) {
-            $query->where('price', '<=', $request->max_price);
+            $query->where('price', '<=', $request->input('max_price'));
         }
 
-        // Search by name or location
-        if ($request->filled('search')) {
-            $query->where(function($q) use ($request) {
-                $q->where('name', 'like', '%' . $request->search . '%')
-                  ->orWhere('location', 'like', '%' . $request->search . '%');
+        // Filter berdasarkan provinsi
+        if ($request->filled('province')) {
+            $query->where('province_id', $request->input('province'));
+        }
+
+        // Filter berdasarkan kategori
+        if ($request->filled('category')) {
+            $categoryId = $request->input('category');
+            $query->whereHas('categories', function($q) use ($categoryId) {
+                $q->where('categories.id', $categoryId);
             });
         }
 
-        $tours = $query->latest()->paginate(9);
+        // Filter berdasarkan inklusi
+        if ($request->filled('inclusion')) {
+            $inclusionId = $request->input('inclusion');
+            $query->whereHas('inclusions', function($q) use ($inclusionId) {
+                $q->where('inclusions.id', $inclusionId);
+            });
+        }
 
-        // Get filter data
-        $provinces = \App\Models\Province::all();
-        $categories = \App\Models\Category::all();
-        $inclusions = \App\Models\Inclusion::all();
-        $hotels = \App\Models\Hotel::all();
+        // Mengambil data tur dengan pagination dan sorting terbaru
+        $tours = $query->latest()->paginate(9);
+        
+        // Memastikan pagination links menyertakan semua parameter filter
+        $tours->appends($request->query());
+
+        // Mengambil data untuk dropdown filter
+        $provinces = Province::all();
+        $categories = Category::all();
+        $inclusions = Inclusion::all();
+        
+        // Mengambil data hotel (ambil 3 secara acak sebagai contoh)
+        $hotels = Hotel::inRandomOrder()->take(3)->get();
 
         return view('tours.index', compact('tours', 'provinces', 'categories', 'inclusions', 'hotels'));
     }

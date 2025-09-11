@@ -2,9 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use Illuminate\Database\Seeder;
 use App\Models\Province;
+use Illuminate\Database\Seeder;
 
 class ProvinceSeeder extends Seeder
 {
@@ -18,12 +17,12 @@ class ProvinceSeeder extends Seeder
             ['name' => 'Sumatera Utara'],
             ['name' => 'Sumatera Barat'],
             ['name' => 'Riau'],
-            ['name' => 'Kepulauan Riau'],
             ['name' => 'Jambi'],
             ['name' => 'Sumatera Selatan'],
-            ['name' => 'Bangka Belitung'],
             ['name' => 'Bengkulu'],
             ['name' => 'Lampung'],
+            ['name' => 'Kepulauan Bangka Belitung'],
+            ['name' => 'Kepulauan Riau'],
             ['name' => 'DKI Jakarta'],
             ['name' => 'Jawa Barat'],
             ['name' => 'Jawa Tengah'],
@@ -47,7 +46,7 @@ class ProvinceSeeder extends Seeder
             ['name' => 'Maluku'],
             ['name' => 'Maluku Utara'],
             ['name' => 'Papua Barat'],
-            ['name' => 'Papua'],
+            ['name' => 'Papua']
         ];
 
         foreach ($provinces as $province) {

@@ -42,31 +42,31 @@
     </script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
-        
+
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
             background-color: #0f172a;
             color: #f1f5f9;
         }
-        
+
         .card {
             background-color: #1e293b;
             border-radius: 0.75rem;
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
         }
-        
+
         .stat-card {
             transition: all 0.3s ease;
         }
-        
+
         .stat-card:hover {
             transform: translateY(-5px);
         }
-        
+
         .stat-icon-wrapper {
             border-radius: 0.5rem;
         }
-        
+
         .btn {
             display: inline-flex;
             align-items: center;
@@ -75,74 +75,74 @@
             font-weight: 600;
             transition: all 0.2s ease;
         }
-        
+
         .btn-primary {
             background-color: #f59e0b;
             color: #0f172a;
         }
-        
+
         .btn-primary:hover {
             background-color: #fbbf24;
             transform: scale(1.05);
         }
-        
+
         .btn-secondary {
             background-color: #334155;
             color: #e2e8f0;
         }
-        
+
         .btn-secondary:hover {
             background-color: #475569;
             transform: scale(1.05);
         }
-        
+
         .btn-danger {
             background-color: #dc2626;
             color: #fef2f2;
         }
-        
+
         .btn-danger:hover {
             background-color: #ef4444;
             transform: scale(1.05);
         }
-        
+
         .table-header {
             background-color: #1a2438;
         }
-        
+
         .table-row {
             transition: background-color 0.2s ease;
         }
-        
+
         .table-row:hover {
             background-color: #2d374850;
         }
-        
+
         .line-clamp-1 {
             display: -webkit-box;
             -webkit-line-clamp: 1;
             -webkit-box-orient: vertical;
             overflow: hidden;
         }
-        
+
         .line-clamp-2 {
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
             overflow: hidden;
         }
-        
+
         .pagination {
             display: flex;
             list-style: none;
             padding: 0;
             margin: 0;
         }
-        
+
         .pagination li {
             margin: 0 0.25rem;
         }
-        
+
         .pagination a, .pagination span {
             display: flex;
             align-items: center;
@@ -158,34 +158,34 @@
             color: #cbd5e1;
             transition: all 0.2s ease;
         }
-        
+
         .pagination a:hover {
             background-color: #334155;
             color: #f1f5f9;
         }
-        
+
         .pagination .active span {
             background-color: #f59e0b;
             color: #0f172a;
             border-color: #f59e0b;
         }
-        
+
         .empty-state {
             text-align: center;
             padding: 2rem 1rem;
         }
-        
+
         @media (max-width: 640px) {
             .stat-card .flex {
                 flex-direction: column;
                 text-align: center;
             }
-            
+
             .stat-card .ml-4 {
                 margin-left: 0;
                 margin-top: 0.75rem;
             }
-            
+
             .table-responsive {
                 overflow-x: auto;
             }
@@ -290,7 +290,7 @@
                             Cari
                         </button>
                         @if(request('search'))
-                            <a href="{{ route('admin.tours.index') }}" 
+                            <a href="{{ route('admin.tours.index') }}"
                                class="btn btn-secondary px-6 py-3">
                                 Reset
                             </a>
@@ -439,7 +439,7 @@
             <div class="px-6 py-4 border-t border-gray-600 bg-gray-800/30">
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                     <div class="text-sm text-gray-400">
-                        Menampilkan <span class="font-medium text-white">{{ $tours->firstItem() }}-{{ $tours->lastItem() }}</span> 
+                        Menampilkan <span class="font-medium text-white">{{ $tours->firstItem() }}-{{ $tours->lastItem() }}</span>
                         dari <span class="font-medium text-white">{{ $tours->total() }}</span> hasil
                     </div>
                     <div class="flex justify-center">
@@ -458,7 +458,7 @@
                 card.style.transform = 'translateY(-5px)';
                 card.style.boxShadow = '0 10px 15px -3px rgba(0, 0, 0, 0.2)';
             });
-            
+
             card.addEventListener('mouseleave', () => {
                 card.style.transform = 'translateY(0)';
                 card.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1)';

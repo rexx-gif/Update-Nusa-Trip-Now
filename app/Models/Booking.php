@@ -12,14 +12,14 @@ class Booking extends Model
     protected $fillable = [
         'user_id',
         'tour_id',
-        'hotel_id',
-        'with_hotel',
         'booking_date',
+        'quantity',
         'total_price',
         'status',
         'payment_token',
         'payment_url',
         'proof_of_payment',
+        'rejection_reason',
     ];
 
     // Relasi: Satu booking dimiliki oleh satu user
@@ -34,11 +34,7 @@ class Booking extends Model
         return $this->belongsTo(Tour::class);
     }
 
-    // Relasi: Satu booking untuk satu hotel (opsional)
-    public function hotel()
-    {
-        return $this->belongsTo(Hotel::class);
-    }
+    // Hotel relation removed - hotel features no longer used
 
     // Relasi: Satu booking punya satu data pembayaran
     public function payment()

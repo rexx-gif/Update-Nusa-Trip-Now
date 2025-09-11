@@ -22,9 +22,8 @@ class DatabaseSeeder extends Seeder
 
         $this->call([
             ProvinceSeeder::class,
-            CategorySeeder::class,
-            InclusionSeeder::class,
-            HotelSeeder::class,
+            // HotelSeeder::class, // Commented out - hotel features removed
+            AdminSeeder::class,
         ]);
     }
 }

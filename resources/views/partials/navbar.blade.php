@@ -7,8 +7,6 @@
         <li><a href="#about-us" class="nav-link">About Us</a></li>
         <li><a href="{{ route('tours.index') }}" class="nav-link">Destinations</a></li>
         <li><a href="#contact" class="nav-link">Contact</a></li>
-        <li><a href="#" class="nav-link search-icon"><i class="fas fa-search"></i></a></li>
-        <li><button id="dark-mode-toggle" class="nav-link dark-mode-btn"><i class="fas fa-moon"></i></button></li>
        @auth
     @php
         $user = Auth::user();

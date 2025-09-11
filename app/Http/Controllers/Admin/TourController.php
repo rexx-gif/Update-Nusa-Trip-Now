@@ -27,6 +27,8 @@ class TourController extends Controller
         return view('admin.tours.create', compact('tours', 'provinces', 'categories', 'inclusions', 'hotels'));
     }
 
+
+
     // Menyimpan data wisata baru
     public function store(Request $request)
     {
@@ -59,6 +61,7 @@ class TourController extends Controller
             'image' => $imagePath,
         ]);
 
+        // Attach categories, inclusions, and hotels
         if ($request->has('categories')) {
             $tour->categories()->attach($request->categories);
         }
@@ -71,8 +74,10 @@ class TourController extends Controller
             $tour->hotels()->attach($request->hotels);
         }
 
-        return redirect()->route('admin.tours.index')->with('success', 'Paket wisata berhasil ditambahkan.');
+        return redirect()->route('admin.tours.index')->with('success', 'Paket wisata berhasil dibuat dengan lengkap!');
     }
+
+
 
     // Menampilkan form edit wisata
     public function edit(Tour $tour)
@@ -136,5 +141,40 @@ class TourController extends Controller
         }
         $tour->delete();
         return redirect()->route('admin.tours.index')->with('success', 'Paket wisata berhasil dihapus.');
+    }
+
+    // Menampilkan form edit kategori, inklusi, dan hotel
+    public function editCategoriesInclusionsHotels(Tour $tour)
+    {
+        $categories = \App\Models\Category::all();
+        $inclusions = \App\Models\Inclusion::all();
+        $hotels = \App\Models\Hotel::all();
+        return view('admin.tours.edit_categories_inclusions_hotels', compact('tour', 'categories', 'inclusions', 'hotels'));
+    }
+
+    // Memperbarui kategori, inklusi, dan hotel wisata
+    public function updateCategoriesInclusionsHotels(Request $request, Tour $tour)
+    {
+        $request->validate([
+            'categories' => 'array',
+            'categories.*' => 'exists:categories,id',
+            'inclusions' => 'array',
+            'inclusions.*' => 'exists:inclusions,id',
+            'hotels' => 'array',
+            'hotels.*' => 'exists:hotels,id',
+        ]);
+
+        $tour->categories()->sync($request->categories ?? []);
+        $tour->inclusions()->sync($request->inclusions ?? []);
+        $tour->hotels()->sync($request->hotels ?? []);
+
+        // Check if this is from the creation flow (tour was just created and doesn't have hotels yet)
+        $isCreationFlow = $tour->hotels()->count() == 0 && $request->has('hotels');
+
+        if ($isCreationFlow) {
+            return redirect()->route('admin.tours.index')->with('success', 'Paket wisata berhasil dibuat dengan lengkap!');
+        } else {
+            return redirect()->route('admin.tours.index')->with('success', 'Kategori, fasilitas, dan hotel paket wisata berhasil diperbarui.');
+        }
     }
 }
